@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ragup"
+version = "0.1.0"
+description = "A learning-first, multi-tenant RAG platform."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "Django>=5.2,<6.0",
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.34,<1.0",
+    "psycopg[binary]>=3.2,<4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.28,<1.0",
+    "pytest>=8.3,<9.0",
+    "pytest-django>=4.9,<5.0",
+    "ruff>=0.11,<1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["frontend*", "backend*"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "frontend.config.settings"
+python_files = ["test_*.py", "*_tests.py", "tests.py"]
+testpaths = ["tests", "frontend", "backend"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["frontend", "backend", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
