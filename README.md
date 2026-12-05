@@ -1,10 +1,29 @@
 # RAGUP
 
-**Your knowledge. Your AI. Your answers.**
+**A hands-on journey into Python, backend engineering and Retrieval-Augmented Generation.**
 
-RAGUP is a learning-first, multi-tenant Retrieval-Augmented Generation (RAG) platform. Individuals and organisations will be able to turn documents, books, websites, and product catalogues into searchable knowledge bases and publish grounded AI assistants.
+RAGUP is my personal learning and development project. I am building it from the ground up to deepen my practical understanding of Python, Django, FastAPI, Docker and Retrieval-Augmented Generation (RAG).
+
+Rather than following tutorials alone, I am using one evolving codebase to explore the engineering decisions behind a RAG application: document ingestion, text extraction, chunking, embeddings, vector search, retrieval, context assembly and grounded AI responses.
+
+**RAGUP is the project I am building to learn these technologies. It is not a learning platform or a product intended to teach users.**
+
+## Learning and project goals
+
+Through the project, I aim to:
+
+- Strengthen my Python skills through practical implementation.
+- Learn how to structure and build a Django web application.
+- Understand when and how to use FastAPI for separate API services.
+- Implement the stages of a Retrieval-Augmented Generation pipeline.
+- Integrate Gemini as the initial AI provider.
+- Use PostgreSQL and pgvector for application data and vector search.
+- Build a reproducible local development environment with Docker.
+- Practise testing, documentation, debugging and incremental delivery.
 
 ## Project status
+
+The project is being developed in phases so that I can understand, implement, test and document each part before moving forward.
 
 - [x] Phase 1 foundation: repository structure, Python tooling, Django and FastAPI entry points, Docker Compose, environment configuration, tests, and CI.
 - [ ] Phase 2: Django application, authentication, workspaces, and knowledge-base management.
@@ -16,18 +35,21 @@ RAGUP is a learning-first, multi-tenant Retrieval-Augmented Generation (RAG) pla
 - [ ] Phase 8: background processing with Celery and Redis.
 - [ ] Phase 9: advanced retrieval and evaluation.
 - [ ] Phase 10: website and catalogue ingestion.
-- [ ] Phase 11: public assistants, embedding, and analytics.
+- [ ] Phase 11: optional publishing and analytics capabilities.
 - [ ] Phase 12: production hardening and deployment.
 
-## Architecture
+The roadmap describes planned learning and implementation work, not features that are already complete.
 
-- **Django** (frontend/): server-rendered web application, user experience, authentication, workspaces, and product management.
-- **FastAPI** (backend/): Python API for ingestion, retrieval, embeddings, and RAG workflows.
-- **PostgreSQL**: relational application data; pgvector will be introduced in the database phase.
+## Planned architecture
+
+- **Django** (frontend/): the main web application, user experience, authentication, workspaces and knowledge-base management.
+- **FastAPI** (backend/): a separate Python API service for ingestion, retrieval, embeddings and RAG workflows.
+- **PostgreSQL**: relational application data, with pgvector planned for the database phase.
 - **Redis**: reserved for asynchronous jobs and caching in later phases.
-- **Gemini**: initial LLM and embedding provider. Provider integration is intentionally deferred until the RAG phases.
+- **Gemini**: the initial LLM and embedding provider. Provider integration is intentionally deferred until the relevant RAG phases.
+- **Docker Compose**: local development environment and service orchestration.
 
-Django and FastAPI are separate applications with separate responsibilities. They will use authenticated service-to-service communication when integration is introduced.
+Django and FastAPI have separate responsibilities. Authenticated service-to-service communication will be introduced when integration is implemented.
 
 ## Requirements
 
@@ -57,6 +79,7 @@ Django and FastAPI are separate applications with separate responsibilities. The
    ```
 
 3. Open:
+
    - Django: http://localhost:8000
    - FastAPI docs: http://localhost:8001/docs
    - FastAPI health endpoint: http://localhost:8001/health
@@ -87,25 +110,26 @@ ruff format --check .
 
 ## Phase 1 learning outcomes
 
-By the end of this phase, you should be able to:
+By completing this foundation phase, I have worked through how to:
 
-1. Explain the purpose of a Python virtual environment and dependency manifest.
+1. Use a Python virtual environment and dependency manifest.
 2. Navigate a Python monorepo and identify the Django and FastAPI entry points.
-3. Explain environment-based configuration and why secrets do not belong in Git.
+3. Configure applications through environment variables and keep secrets out of Git.
 4. Start and stop services using Docker Compose.
 5. Run automated tests and lint checks.
-6. Describe the responsibility boundary between the web application and AI API.
+6. Separate the responsibilities of a web application and an AI API service.
 
-See the Phase 1 guide at docs/learning/phase-01-foundation.md for the hands-on walkthrough.
+See the Phase 1 guide at [docs/learning/phase-01-foundation.md](docs/learning/phase-01-foundation.md) for the hands-on walkthrough.
 
 ## Development principles
 
+- Learn each concept by implementing and testing it.
 - Keep Django and FastAPI responsibilities separate.
 - Keep secrets in environment variables; never commit real credentials.
 - Validate inputs at application boundaries.
 - Test meaningful behaviour, not only whether files import.
-- Keep every phase small enough to understand, verify, and document.
-- All completed project changes are pushed to main.
+- Keep each phase small enough to understand, verify and document.
+- Record what is implemented and what remains planned accurately.
 
 ## License
 
